@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171914">
+  <meta name="description" content="Wildstay is a fictional exotic-pet café with staff-led introductions and short-stay boarding.">
+  <title>Wildstay — Exotic Pet Café &amp; Boarding</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top"><span aria-hidden="true">✳</span> Wildstay</a>
+      <nav aria-label="Main navigation">
+        <a href="#animals">Animals</a>
+        <a href="#boarding">Boarding</a>
+        <a href="#visit">Visit &amp; FAQ</a>
+      </nav>
+      <a class="header-cta" href="#request">Request a stay <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter"><span class="signal" aria-hidden="true"></span> Exotic pet café &amp; boarding</p>
+          <h1 id="hero-title" class="hero-enter">A little closer<br>to the <em>wild.</em></h1>
+          <p class="hero-summary hero-enter">Settle in with a coffee, meet our unusual residents, or request a short stay for an exotic pet of your own.</p>
+          <div class="actions hero-enter">
+            <a class="button primary" href="#animals">Explore the Animals <span aria-hidden="true">↓</span></a>
+            <a class="button outline" href="#request">Request a Short Stay <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="hero-note" href="#animals"><span aria-hidden="true">✳</span> Miso <span class="note-divider"></span> Crested gecko</a>
+      </div>
+    </section>
+
+    <section id="animals" class="wrap section" aria-labelledby="animals-title">
+      <div class="section-intro" data-reveal>
+        <div>
+          <p class="eyebrow">The animal room</p>
+          <h2 id="animals-title">Meet the <em>residents.</em></h2>
+        </div>
+        <p>Each resident has a space of their own. A staff member will show you where to look and let you know when an introduction is possible.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter animals by group">
+        <button type="button" data-group="All" aria-pressed="true">All animals</button>
+        <button type="button" data-group="Reptiles" aria-pressed="false">Reptiles</button>
+        <button type="button" data-group="Amphibians" aria-pressed="false">Amphibians</button>
+        <button type="button" data-group="Invertebrates" aria-pressed="false">Invertebrates</button>
+      </div>
+      <p id="animal-status" class="sr-only" role="status">Loading animal profiles.</p>
+      <div id="animal-grid" class="animal-grid"></div>
+      <button id="retry-animals" type="button" class="button outline" hidden>Retry loading animals</button>
+      <noscript><p>Enable JavaScript to browse animal profiles and send a boarding request.</p></noscript>
+      <template id="animal-template">
+        <article class="animal">
+          <div class="animal-photo">
+            <img alt="" width="512" height="560" loading="lazy" decoding="async">
+            <span class="animal-tag"></span>
+          </div>
+          <div class="animal-body">
+            <p class="species"></p>
+            <h3></h3>
+            <p class="temperament"></p>
+            <p class="guidance"></p>
+            <button class="profile-button" type="button" aria-haspopup="dialog">View profile <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </template>
+      <dialog id="animal-dialog" aria-labelledby="profile-name">
+        <div class="dialog-inner">
+          <form method="dialog"><button class="close-button" autofocus aria-label="Close animal profile">×</button></form>
+          <div class="dialog-photo animal-photo"><img alt="" width="512" height="560"></div>
+          <div class="dialog-copy">
+            <p class="eyebrow" id="profile-species"></p>
+            <h2 id="profile-name"></h2>
+            <p class="scientific" id="profile-scientific"></p>
+            <h3>Meeting this resident</h3>
+            <p id="profile-guidance"></p>
+            <h3>Illustrative care</h3>
+            <p id="profile-care"></p>
+            <p class="fine">This is a fictional profile. Ask a qualified exotic-animal professional about care for your pet.</p>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="boarding" class="boarding section" aria-labelledby="boarding-title">
+      <div class="wrap boarding-inner" data-reveal>
+        <div class="boarding-copy">
+          <p class="eyebrow">Short-term boarding</p>
+          <h2 id="boarding-title">A quiet place<br>to <em>stay.</em></h2>
+          <p>When you’re away, your own exotic pet can stay temporarily in a dedicated enclosure inside the café premises. Staff review the species, setup, care instructions and dates before accepting a stay.</p>
+          <a class="text-link" href="#request">Tell us about your pet <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="stay-options">
+          <p class="eyebrow">Illustrative options · Demo prices</p>
+          <article class="stay-option">
+            <div><h3>Overnight stay</h3><p>A dedicated enclosure and routine care checks for an accepted pet.</p></div>
+            <p class="price">฿450 <span>/ night</span></p>
+          </article>
+          <article class="stay-option">
+            <div><h3>Special setup stay</h3><p>For pets whose owner-provided setup needs extra checks and preparation.</p></div>
+            <p class="price">฿650 <span>/ night</span></p>
+          </article>
+          <p class="fine">Boarding is for pets you already own. Wildstay offers temporary care only. Staff review all requirements before discussing availability or a quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="wrap section request-section" aria-labelledby="request-title">
+      <div class="request-copy" data-reveal>
+        <p class="eyebrow">Boarding requests</p>
+        <h2 id="request-title">Plan a <em>short stay.</em></h2>
+        <p>Tell us who’s coming, when you’ll be away, and what helps your pet feel at home.</p>
+        <p class="demo-note"><span aria-hidden="true">✳</span> This is a demo. Use fictional names, a sample email such as owner@example.com, and fictional care details.</p>
+      </div>
+      <form id="boarding-form" method="post" novalidate>
+        <p class="fine form-note">All fields are required except care notes.</p>
+        <div class="form-grid">
+          <label>Owner name <input name="ownerName" required maxlength="100" placeholder="Alex Fern" aria-describedby="ownerName-error"><span class="field-error" id="ownerName-error"></span></label>
+          <label>Email <input name="email" type="email" required maxlength="254" placeholder="owner@example.com" aria-describedby="email-error"><span class="field-error" id="email-error"></span></label>
+          <label>Pet name <input name="petName" required maxlength="100" placeholder="Sprout" aria-describedby="petName-error"><span class="field-error" id="petName-error"></span></label>
+          <label>Species <input name="species" required maxlength="100" placeholder="Crested gecko" aria-describedby="species-error"><span class="field-error" id="species-error"></span></label>
+          <label>Arrival <input name="arrival" type="date" required aria-describedby="arrival-error"><span class="field-error" id="arrival-error"></span></label>
+          <label>Departure <input name="departure" type="date" required aria-describedby="departure-error"><span class="field-error" id="departure-error"></span></label>
+          <label class="full">Care notes <textarea name="careNotes" rows="4" maxlength="1000" placeholder="Feeding routine, enclosure setup, or special instructions" aria-describedby="careNotes-error"></textarea><span class="field-error" id="careNotes-error"></span></label>
+        </div>
+        <button id="submit-request" class="button primary" type="submit" disabled>Send boarding request <span aria-hidden="true">↗</span></button>
+        <p class="fine">A request goes to staff review. Availability and payment are handled separately from this demo.</p>
+        <div id="request-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></div>
+      </form>
+    </section>
+
+    <section id="visit" class="visit section" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="eyebrow">Care &amp; café information</p>
+          <h2 id="visit-title">Come for coffee.<br><em>Stay curious.</em></h2>
+          <p>Staff review care needs before any stay. Residents and visiting pets use separate enclosures, and staff follow the agreed, owner-provided instructions for each guest.</p>
+          <div class="hours">
+            <p><strong>Café hours</strong><br>Tuesday–Sunday, 11 am–8 pm</p>
+            <p><strong>Find us</strong><br>18 Fern Lane, Bang Mot, Bangkok</p>
+          </div>
+          <p class="fine">Fictional hours and address for this demo.</p>
+        </div>
+        <div class="faq">
+          <h3>Frequently asked questions</h3>
+          <details><summary>Can I touch the animals?</summary><p>Start by observing. Staff decide whether any closer introduction is appropriate for that animal. Some residents are viewing-only.</p></details>
+          <details><summary>What should I bring for a stay?</summary><p>Tell staff about your pet’s usual food, enclosure and daily routine. Staff will tell you what to bring after they review the request.</p></details>
+          <details><summary>Does my reference number reserve a spot?</summary><p>Your reference identifies a request pending staff review. Staff would need to agree on the dates, setup and care before making a booking.</p></details>
+          <details><summary>Will my pet meet the café residents?</summary><p>Visiting pets stay in their own enclosures. Your pet’s care routine is arranged separately from café introductions.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <a class="wordmark" href="#top"><span aria-hidden="true">✳</span> Wildstay</a>
+    <p>A fictional café and boarding demo.</p>
+    <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
